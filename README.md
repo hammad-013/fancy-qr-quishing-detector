@@ -2,7 +2,7 @@
 
 **Authors** · Hammad Shabbir and Mubashir Hassan · Namal University
 
-This project estimates whether a stylized QR code contains a phishing URL. It analyzes the arrangement of dark and light modules without decoding the URL or contacting the destination server.
+This project detects whether a stylized QR code contains a phishing URL. It analyzes the arrangement of dark and light modules without decoding the URL or contacting the destination server.
 
 ## How it works
 
