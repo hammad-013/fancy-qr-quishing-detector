@@ -1,0 +1,16 @@
+{
+  "candidate_training_records": 84598,
+  "new_training_records": 82736,
+  "new_training_pairs": 41368,
+  "original_training_records": 80716,
+  "common_records": 80374,
+  "new_only_records": 2362,
+  "lost_old_records": 342,
+  "validation_records": 18124,
+  "new_styled": 41736,
+  "new_degraded": 41000,
+  "threshold": 0.5,
+  "seed": 42,
+  "validation": "previously used site-disjoint validation; no tuning",
+  "note": "Full RGB fit uses complete pairs; matched comparison isolates representation on same IDs."
+}

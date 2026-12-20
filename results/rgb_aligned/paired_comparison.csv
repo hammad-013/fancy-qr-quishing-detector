@@ -1,0 +1,13 @@
+model,condition,old_training,new_training,comparison,delta_accuracy_pp,old_only_correct,new_only_correct,paired_ci_low_pp,paired_ci_high_pp
+LGBM,styled,gray_original,rgb_full,gray_original→rgb_full,0.4469212094460384,503,584,0.07724564113882146,0.8112171706025153
+LGBM,styled,gray_matched,rgb_matched,gray_matched→rgb_matched,0.12690355329949238,541,564,-0.23725446921209448,0.49657912160670936
+LGBM,degraded,gray_original,rgb_full,gray_original→rgb_full,0.3255352019421761,637,696,-0.055175457956301036,0.7284539836680637
+LGBM,degraded,gray_matched,rgb_matched,gray_matched→rgb_matched,0.005517545795630104,673,674,-0.386366144338998,0.39740123593025745
+XGB,styled,gray_original,rgb_full,gray_original→rgb_full,0.320017656146546,460,518,-0.027587728978150518,0.6510704038843522
+XGB,styled,gray_matched,rgb_matched,gray_matched→rgb_matched,0.15449128227764292,421,449,-0.16566431251379385,0.46361178547781867
+XGB,degraded,gray_original,rgb_full,gray_original→rgb_full,0.30898256455528583,572,628,-0.07172809534319134,0.6786581328625028
+XGB,degraded,gray_matched,rgb_matched,gray_matched→rgb_matched,0.3145001103509159,496,553,-0.04965791216067093,0.6621054954756125
+RF,styled,gray_original,rgb_full,gray_original→rgb_full,-0.07724564113882146,647,633,-0.46361178547781945,0.30898256455528583
+RF,styled,gray_matched,rgb_matched,gray_matched→rgb_matched,0.08276318693445156,636,651,-0.30360295740454646,0.4634738468329287
+RF,degraded,gray_original,rgb_full,gray_original→rgb_full,-0.2813948355771353,807,756,-0.7117634076362834,0.13242109909512248
+RF,degraded,gray_matched,rgb_matched,gray_matched→rgb_matched,0.3034650187596557,730,785,-0.11586846170823217,0.7283160450231737
