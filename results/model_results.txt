@@ -1,0 +1,43 @@
+
+============================================================
+RAW (no FAST)
+============================================================
+XGBoost        AUC=0.5970  FPR=0.4266  FNR=0.4425
+RandomForest   AUC=0.5775  FPR=0.4809  FNR=0.4336
+[LightGBM] [Info] Number of positive: 2331, number of negative: 2404
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.026891 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 4367
+[LightGBM] [Info] Number of data points in the train set: 4735, number of used features: 22
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.492291 -> initscore=-0.030837
+[LightGBM] [Info] Start training from score -0.030837
+LightGBM       AUC=0.5652  FPR=0.4547  FNR=0.4619
+
+============================================================
+FAST
+============================================================
+XGBoost        AUC=0.6113  FPR=0.4105  FNR=0.4372
+RandomForest   AUC=0.6133  FPR=0.3944  FNR=0.4389
+[LightGBM] [Info] Number of positive: 2331, number of negative: 2404
+[LightGBM] [Info] Auto-choosing col-wise multi-threading, the overhead of testing was 0.000942 seconds.
+You can set `force_col_wise=true` to remove the overhead.
+[LightGBM] [Info] Total Bins 4364
+[LightGBM] [Info] Number of data points in the train set: 4735, number of used features: 22
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.492291 -> initscore=-0.030837
+[LightGBM] [Info] Start training from score -0.030837
+LightGBM       AUC=0.6198  FPR=0.3662  FNR=0.4425
+
+============================================================
+TRUE (upper bound)
+============================================================
+XGBoost        AUC=0.6443  FPR=0.4178  FNR=0.4251
+RandomForest   AUC=0.6293  FPR=0.4315  FNR=0.4072
+[LightGBM] [Info] Number of positive: 2720, number of negative: 2772
+[LightGBM] [Info] Auto-choosing col-wise multi-threading, the overhead of testing was 0.001522 seconds.
+You can set `force_col_wise=true` to remove the overhead.
+[LightGBM] [Info] Total Bins 4239
+[LightGBM] [Info] Number of data points in the train set: 5492, number of used features: 22
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.495266 -> initscore=-0.018937
+[LightGBM] [Info] Start training from score -0.018937
+LightGBM       AUC=0.6355  FPR=0.3836  FNR=0.4012
