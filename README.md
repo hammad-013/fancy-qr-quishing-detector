@@ -2,7 +2,7 @@
 
 **Authors** · Hammad Shabbir and Mubashir Hassan · Namal University
 
-This project detects whether a stylized QR code contains a phishing URL. It analyzes the arrangement of dark and light modules without decoding the URL or contacting the destination server.
+This project estimates whether a stylized QR code contains a phishing URL. It analyzes the arrangement of dark and light modules without decoding the URL or contacting the destination server.
 
 ## How it works
 
@@ -20,9 +20,7 @@ This project detects whether a stylized QR code contains a phishing URL. It anal
 
 ## Validation results
 
-The grayscale baseline used 80,716 training records. RGB-aligned training used 82,736 records, split evenly between the two classes. Both approaches extract features from reconstructed grids. RGB-aligned training renders the images in color before applying degradation and reconstructing the grid.
-
-Each accuracy below includes all 18,124 attempts per condition, including unresolved images. These results come from synthetic images on a previously used validation set. Printed QR codes and camera captures still need independent testing.
+The grayscale baseline used 80,716 training records. RGB-aligned training used 82,736 records, split evenly between the two classes.
 
 | Classifier | Grayscale styled | Grayscale degraded | RGB styled | RGB degraded |
 |---|---:|---:|---:|---:|
@@ -30,14 +28,25 @@ Each accuracy below includes all 18,124 attempts per condition, including unreso
 | XGBoost | 74.25% | 67.99% | 74.60% | 71.15% |
 | Random Forest | 74.16% | 68.08% | 74.10% | 70.66% |
 
+## Testing results
+
+| Classifier | Condition | Accuracy | Coverage | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|---:|
+| LightGBM | Styled | **74.99%** | 99.38% | **78.46%** | 69.76% | **73.86%** |
+| XGBoost | Styled | 73.83% | 99.38% | 76.52% | 69.67% | 72.94% |
+| Random Forest | Styled | 73.32% | 99.38% | 74.99% | **70.94%** | 72.91% |
+| LightGBM | Degraded | **71.64%** | 98.07% | **75.43%** | 67.22% | **71.09%** |
+| XGBoost | Degraded | 70.70% | 98.07% | 73.73% | 67.46% | 70.46% |
+| Random Forest | Degraded | 70.23% | 98.07% | 72.29% | **68.93%** | 70.57% |
+
 ## Quick start
 
-Run commands from the repository root, where `predict.py` is located. The examples use Linux and Python 3.12. 
+Run commands from the repository root, where `predict.py` is located.
 
 ```bash
-python3.12 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 (cd models && sha256sum -c weights.sha256)
 python tests/test_reconstruction.py
 python predict.py examples/demo.png
@@ -60,6 +69,26 @@ The default runs all three RGB-aligned classifiers.
 - `models/` — All six trained models (three grayscale and three RGB-aligned).
 - `data/processed/` — Extracted structural features used for training and evaluation.
 - `output/` — Stores newly generated results without overwriting the existing ones.
+
+## Output
+
+Legitimate QR:
+
+![Legit Output](Screenshots/legit.png)
+
+Phishing QR:
+
+![Phish Output](Screenshots/phish.png)
+
+## Running Interface
+
+```
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+Then, open `http://localhost:8502/` in the browser.
+
 
 All models use 24 structural features extracted from reconstructed QR grids. A fixed random seed of 42 is used during training to support reproducibility.
 ## Credits
